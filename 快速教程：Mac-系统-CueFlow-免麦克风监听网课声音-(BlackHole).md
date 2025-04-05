@@ -1,6 +1,23 @@
-## 目标： 在不使用麦克风的情况下，监听网课声音。
+## 在不使用麦克风的情况下，CueFlow 监听网课声音。
 
 > 参考 https://github.com/ExistentialAudio/BlackHole/wiki/Multi-Output-Device
+
+
+## 原理简述：
+
+BlackHole + 多路输出设备实现免麦克风监听
+
+BlackHole 的作用：  BlackHole 就像一根虚拟的音频电缆，它能将任何应用程序的音频输出“复制”一份，并传递给其他应用程序。简单来说，它创建了一个虚拟的音频通道，可以在应用程序之间传递音频。
+
+多路输出设备的作用：  Mac 系统的多路输出设备允许你同时将音频发送到多个输出设备。在本例中，我们将音频同时发送到你的扬声器和 BlackHole。
+
+Cueflow ： Cueflow 会直接接受默认的系统输入。由于 BlackHole 复制了系统音频并且被设置为默认系统输入，Cueflow 就能监听到这些声音，而无需使用麦克风。
+
+## 流程总结：
+
+系统音频 -> 多路输出设备（同时输出到扬声器和 BlackHole） -> BlackHole -> Cueflow 
+
+
 
 ## 准备：
 
