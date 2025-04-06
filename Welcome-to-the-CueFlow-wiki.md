@@ -1,4 +1,4 @@
-# Welcome to the cueflow wiki!
+# Welcome to the CueFlow wiki!
 
 You can find out all the use cases and instructions in this wiki
 
